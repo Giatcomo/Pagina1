@@ -1,0 +1,236 @@
+:root {
+    --primary-color: #ff8fab;
+    --secondary-color: #fb6f92;
+    --bg-dark: #1f1f2e;
+    --bg-dark-alt: #2a2a3c;
+    --text-light: #ffffff;
+    --text-muted: #e0e0e0;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --accent: #ffd166;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+/* Sections */
+section {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 2rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg-dark-alt));
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, var(--primary-color), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInDown 1s ease-out forwards;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+.scroll-indicator {
+    font-size: 2rem;
+    color: var(--primary-color);
+    animation: bounce 2s infinite, fadeIn 1s ease-out 1s forwards;
+    opacity: 0;
+}
+
+/* Dog Sections */
+.dog-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4rem;
+    background: var(--bg-dark);
+}
+
+.dog-section.bg-alt {
+    background: var(--bg-dark-alt);
+}
+
+.dog-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80%;
+}
+
+.dog-image {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 600px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    transition: transform 0.4s ease;
+}
+
+.dog-section:hover .dog-image {
+    transform: scale(1.02);
+}
+
+.dog-info-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    max-width: 600px;
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Animation trigger class added via JS later, or simple CSS if we just want it statically visible */
+/* Actually, since it's snap scrolling, let's make it always visible or use IntersectionObserver. For simplicity, let's just make it visible initially but with a nice hover effect */
+.glass-card {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.glass-card:hover {
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.glass-card h2 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+}
+
+.glass-card .breed {
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.glass-card ul {
+    list-style: none;
+}
+
+.glass-card li {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.glass-card li strong {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .dog-section {
+        flex-direction: column !important;
+        justify-content: center;
+        gap: 2rem;
+        padding: 1rem;
+    }
+
+    .dog-image-container {
+        height: 40%;
+    }
+
+    .dog-image {
+        max-height: 300px;
+        width: auto;
+        aspect-ratio: 1;
+    }
+
+    .dog-info-container {
+        align-items: center;
+    }
+
+    .glass-card {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+
+    .glass-card h2 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
